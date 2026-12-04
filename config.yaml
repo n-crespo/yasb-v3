@@ -1,33 +1,22 @@
-# YASB v3 port of the v2 bar (see ../yasb-v2-backup for the original).
-# Not ported yet: ticktick_upcoming (custom widget), button_grouper/wifi-grouper (no grouper in v3).
-update_check: true
 theme: mine
 bars:
   primary-bar:
-    enabled: true
     layout: flat
-    screens: ["*"]
-    edge: top
-    align: center
-    length: "100%"
     thickness: 20
-    reserve_space: false
-    always_on_top: false
-    auto_hide: never
+    # Blurs behind the popups (the bar itself is opaque)
     backdrop: true
     animation:
       type: none
-      duration: 200
     widgets:
       left:
         - GlazewmWorkspaces
       center:
         - Clock
-      # The layout (layouts/flat.qml) shows these three slots side by side on the right
+      # layouts/flat.qml shows right, status and end side by side on the right
       right:
         - QuickLaunch
         - Media
-      # Shown as one widget, like v2's button_grouper
+      # One button group: no gaps, a cell per button
       status:
         - Bluetooth
         - Network

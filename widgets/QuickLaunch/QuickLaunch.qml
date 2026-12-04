@@ -5,21 +5,11 @@ QuickLaunch {
   settings {
     hotkey: "alt+space"
     placeholder: "Search..."
-    rememberLastQuery: false
-    maxResults: 50
-    showIcons: true
-    homePage: false
-    compactMode: false
-    compactText: false
     resultIconSize: 32
-    popupWidth: 720
-    popupHeight: 480
-    // v2 hid the bar icon (font-size: 1px); the launcher is hotkey-only
+    // No icon on the bar; the launcher opens with the hotkey
     icon: ""
+    // `options` replaces the provider's whole options object, so each one lists every option
     apps {
-      enabled: true
-      prefix: "*"
-      priority: 0
       options: ({ show_recent: true, max_recent: 5, show_description: true })
     }
     calculator {
@@ -31,33 +21,25 @@ QuickLaunch {
       enabled: true
       prefix: "v"
       priority: 3
-      options: ({ max_items: 30, show_preview: true })
     }
     color {
-      enabled: true
       prefix: "c"
       priority: 4
     }
     currency {
       enabled: true
-      prefix: "$"
       priority: 5
     }
     emoji {
       enabled: true
-      prefix: ":"
       priority: 7
     }
     fileSearch {
-      enabled: true
-      prefix: "/"
       priority: 8
       options: ({ backend: "disk", show_path: true, show_preview: true })
     }
     githubNotifications {
       enabled: false
-      prefix: "gh"
-      priority: 0
     }
     killProcess {
       enabled: true
@@ -71,14 +53,10 @@ QuickLaunch {
     }
     snippets {
       enabled: true
-      prefix: ";"
       priority: 15
-      options: ({ type_delay: 200 })
     }
     ssh {
       enabled: true
-      prefix: "ssh"
-      priority: 0
     }
     systemCommands {
       enabled: true
@@ -99,11 +77,9 @@ QuickLaunch {
     windowSwitcher {
       enabled: true
       prefix: "w"
-      priority: 0
     }
     windowsTerminal {
       enabled: true
-      prefix: "wt"
       priority: 21
     }
   }
