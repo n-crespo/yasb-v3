@@ -3,7 +3,7 @@ import Yasb.Bar
 import Yasb.Widgets as Builtin
 
 // Sized as one cell of the status group (layouts/flat.qml), with the built-in widget centred in it.
-// On the bar it draws a ring that fills like a pie with memory usage (v2 had a progress bar here); right-click
+// On the bar it draws a ring whose circumference fills with memory usage (v2 had a progress bar here); right-click
 // still switches to the alternate label, which replaces the ring.
 Item {
     id: root
@@ -14,10 +14,11 @@ Item {
     // Hardcoded nudge (px, + is down) so the ring sits on the bar's centre line
     readonly property real iconOffset: 0
 
-    // The ring: its size, outline width and colour
-    readonly property int ringSize: 15
-    readonly property real ringWidth: 1.5
+    // The ring: its size, line width, the colour of the used part, and of the rest of the circle
+    readonly property int ringSize: 14
+    readonly property real ringWidth: 2
     readonly property color ringColor: "#555555"
+    readonly property color ringTrackColor: "#262626"
 
     readonly property real percent: inner.history.length ? inner.history[inner.history.length - 1] : 0
     // The widget has text to show: the alternate label, after a right-click
@@ -61,23 +62,21 @@ Item {
             const c = width / 2
             const r = c - root.ringWidth / 2
             ctx.reset()
-            ctx.strokeStyle = root.ringColor
-            ctx.fillStyle = root.ringColor
             ctx.lineWidth = root.ringWidth
-            // The outline
+            ctx.lineCap = "round"
+            // The whole circle, dim
+            ctx.strokeStyle = root.ringTrackColor
             ctx.beginPath()
             ctx.arc(c, c, r, 0, 2 * Math.PI)
             ctx.stroke()
-            // The pie, clockwise from 12 o'clock, inset from the outline by a small gap
+            // The used part, clockwise from 12 o'clock
             const fraction = Math.max(0, Math.min(1, root.percent / 100))
             if (fraction > 0) {
-                const inner = r - root.ringWidth - 1
                 const start = -Math.PI / 2
+                ctx.strokeStyle = root.ringColor
                 ctx.beginPath()
-                ctx.moveTo(c, c)
-                ctx.arc(c, c, inner, start, start + fraction * 2 * Math.PI)
-                ctx.closePath()
-                ctx.fill()
+                ctx.arc(c, c, r, start, start + fraction * 2 * Math.PI)
+                ctx.stroke()
             }
         }
 
@@ -85,6 +84,7 @@ Item {
             target: root
             function onPercentChanged() { ring.requestPaint() }
             function onRingColorChanged() { ring.requestPaint() }
+            function onRingTrackColorChanged() { ring.requestPaint() }
         }
     }
 }
