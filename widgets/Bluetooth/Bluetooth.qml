@@ -32,20 +32,25 @@ Item {
             noDeviceLabel: ""
             deviceSeparator: ""
             tooltip: true
+            // Fluent device glyphs (the ones YASB's Bluetooth popup uses): headphones, phone, speaker, mouse
             deviceAliases: ({
-                "Nothing Ear (a)": "󱡏",
-                "Nothing Ear (3a)": "󱡏",
-                "iPhone": "",
-                "HK Onyx Studio 6": "󰓃",
-                "Zubin’s JBL 2": "󰴸",
-                "Keychron M3": "󰍽",
-                "Zubin’s Beats Pill": "󰴸"
+                "Nothing Ear (a)": "",
+                "Nothing Ear (3a)": "",
+                "iPhone": "",
+                "HK Onyx Studio 6": "",
+                "Zubin’s JBL 2": "",
+                "Keychron M3": "",
+                "Zubin’s Beats Pill": ""
             })
-            iconSize: 14
-            onIcon: ""
+            // A filled dot (Fluent StatusCircleInner) while on; nothing while off; the device's alias while connected
+            iconSize: 10
+            onIcon: ""
             offIcon: ""
             connectedIcon: ""
-            iconFont.family: "JetBrainsMono NFP"
+            // Aliases are Fluent glyphs, which the bar's text font lacks. A device without an alias shows its name
+            // in this font too, which has no letters, so give every device an alias.
+            font.family: "Segoe Fluent Icons"
+            font.pixelSize: 14
             popupAlignment: "right"
             textColor: "#4CC2FF"
             onColor: "#4CC2FF"
