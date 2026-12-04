@@ -6,7 +6,7 @@ Theme {
     // Buttons in the status group (Bluetooth, Network, Memory, each tray icon and the chevron): the padding on
     // each side of the 14px icon. Every button is 14 + 2 * this wide; layouts/flat.qml and widgets/{Bluetooth,
     // Network,Memory,Systray} all read it from here.
-    property int groupButtonPadding: 3
+    property int groupButtonPadding: 4
     readonly property int groupCell: 14 + 2 * groupButtonPadding
 
     colors {
