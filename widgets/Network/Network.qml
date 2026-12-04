@@ -27,13 +27,8 @@ Item {
             // v2 wifi widget: icon only, name on toggle
             label: ""
             alternateLabel: "{name}"
-            iconSize: 13
-            iconFont.family: "JetBrainsMono NFP"
-            wifiIcons: ["󰤟", "󰤢", "󰤥", "󰤨"]
-            disconnectedIcon: "󰤯"
-            ethernetIcon: "󰈁"
-            otherIcon: "󰖂"
-            noInternetIcon: "󰀦"
+            // YASB's own Fluent Wi-Fi, ethernet and no-internet icons
+            iconSize: 14
             textColor: "#555555"
         }
     }
