@@ -7,8 +7,10 @@ Item {
     id: root
 
     required property BarBase bar
-    // From the theme's groupButtonPadding (themes/mine.qml)
-    readonly property int cell: root.bar.theme.groupCell ?? 18
+    // Extra padding on each side for this button only, on top of the theme's groupButtonPadding
+    readonly property int extraPadding: 1
+    // From the theme's groupButtonPadding (themes/mine.qml), plus extraPadding on both sides
+    readonly property int cell: (root.bar.theme.groupCell ?? 18) + 2 * extraPadding
     // Hardcoded nudge (px, + is down) so the icon sits on the bar's centre line
     readonly property real iconOffset: 0
 
