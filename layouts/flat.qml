@@ -1,33 +1,21 @@
-import QtQml
 import QtQuick
 import Yasb.Bar
 
-// Full-width black bar with square corners and no border line.
-// v2 look: widgets have no margin between them, but each has 6px of padding on each side (a 12px gap = 6 + 6),
-// and the widget under the pointer gets a highlight that fills its padding (v2: .widget:hover).
-// The widgets of a grouped slot (v2: button_grouper) sit edge to edge, each button an 18px cell that already holds
-// its own padding: the 6px padding goes around the group, and the highlight covers just the button under the
-// pointer. The Systray draws its own per-button highlight, so it's left out here.
+// A full-width bar with square corners. Widgets sit edge to edge, each with widgetPadding on both sides, and the
+// widget under the pointer gets a highlight over itself and its padding. The status slot is one button group:
+// its widgets sit in cells with no gap and padding only around the group, and the highlight covers just the
+// button under the pointer.
 //
-// Slots for config.yaml: left, center, and on the right, in order: right, status (grouped), end.
+// Slots for config.yaml: left, center, and on the right, in order: right, status, end.
 BarBase {
   id: bar
 
   // Each widget's padding on either side; the gap between two widgets is twice this
   readonly property int widgetPadding: 6
-  // The gap between two widgets inside a group; 0, as each button there is its own 18px cell
-  // (the tray icons and the chevron are made 18px each in widgets/Systray, and widgets/{Bluetooth,Network,Memory} are sized to match)
-  readonly property int groupSpacing: 0
-  // The width of each button in a group, from the theme's groupButtonPadding (themes/mine.qml)
-  readonly property int groupCell: theme.groupCell ?? 18
-  // Slots whose widgets show as one widget
-  readonly property var groupSlots: ["status"]
-  // Widgets that draw their own hover: GlazeWM (v2's CSS left it without the shared highlight) and the Systray
-  // (each tray icon and the chevron highlight themselves)
+  // Widgets that draw their own hover highlight
   readonly property var noHighlight: ["glazewmworkspaces", "systray"]
-  // The widget's Loader under the pointer, or null
+  // The widget's Loader under the pointer, or null, and the padding its highlight covers on each side
   property Item hoveredItem: null
-  // The padding the highlight adds on each side of hoveredItem: none for a button in a group
   property int hoveredPadding: widgetPadding
 
   color: theme.bar.background
@@ -36,8 +24,11 @@ BarBase {
   spacing: 2 * widgetPadding
 
   function updateHover(point: point) {
+    // Most moves stay on the same widget
+    if (hoveredItem && covers(hoveredItem, point, hoveredPadding))
+      return
     for (const slot of bar.slots) {
-      const pad = bar.groupSlots.includes(slot.name) ? 0 : bar.widgetPadding
+      const pad = slot === statusSlot ? 0 : bar.widgetPadding
       for (const item of slot.content.children) {
         // Only the widgets' Loaders, not the Repeater beside them
         if (item.modelData === undefined || !item.visible || item.width <= 0)
@@ -63,7 +54,7 @@ BarBase {
   WidgetSlot {
     name: "left"
     alignment: "left"
-    // Flush with the screen edge, without the bar's padding (v2: .glazewm-workspaces { padding-left: unset })
+    // Flush with the screen edge, without the bar's padding
     x: -bar.padding
     width: implicitWidth
     height: parent.height
@@ -82,20 +73,21 @@ BarBase {
     height: parent.height
     spacing: bar.spacing
 
+    // Each hidden while empty, so it leaves no gap
     WidgetSlot {
       name: "right"
       alignment: "right"
       width: implicitWidth
       height: parent.height
-      // Hidden while empty, so it leaves no gap
       visible: contentLength > 0
     }
 
     WidgetSlot {
       id: statusSlot
+
       name: "status"
       alignment: "right"
-      spacing: bar.groupSpacing
+      spacing: 0
       width: implicitWidth
       height: parent.height
       visible: contentLength > 0
@@ -107,37 +99,6 @@ BarBase {
       width: implicitWidth
       height: parent.height
       visible: contentLength > 0
-    }
-  }
-
-  // DEBUG: a red outline around every 18px cell of the group; each button should sit centred in one.
-  // Set to false to hide.
-  readonly property bool debugOutlines: false
-
-  Item {
-    id: debugGrid
-
-    // On the slot, not its row of widgets, so the row doesn't lay it out
-    parent: statusSlot
-    x: statusSlot.contentStart
-    visible: bar.debugOutlines
-    z: 1000
-    width: statusSlot.contentLength
-    height: parent.height
-
-    Repeater {
-      model: bar.debugOutlines ? Math.round(statusSlot.contentLength / bar.groupCell) : 0
-
-      delegate: Rectangle {
-        required property int index
-
-        x: index * bar.groupCell
-        width: bar.groupCell
-        height: debugGrid.height
-        color: "transparent"
-        border.width: 1
-        border.color: "red"
-      }
     }
   }
 
