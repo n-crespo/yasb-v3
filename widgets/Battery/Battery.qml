@@ -9,7 +9,7 @@ Battery {
     mediumThreshold: 70
     highThreshold: 90
     blinkCharging: false
-    iconSize: 20
+    iconSize: 24
     chargingColor: theme.colors.success
   }
 }
