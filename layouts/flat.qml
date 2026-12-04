@@ -63,6 +63,8 @@ BarBase {
     WidgetSlot {
         name: "left"
         alignment: "left"
+        // Flush with the screen edge, without the bar's padding (v2: .glazewm-workspaces { padding-left: unset })
+        x: -bar.padding
         width: implicitWidth
         height: parent.height
     }
