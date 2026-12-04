@@ -4,32 +4,32 @@ import Yasb.Widgets as Builtin
 
 // Sized as one cell of the status group (layouts/flat.qml), with the built-in widget centred in it
 Item {
-    id: root
+  id: root
 
-    required property BarBase bar
-    // From the theme's groupButtonPadding (themes/mine.qml)
-    readonly property int cell: root.bar.theme.groupCell ?? 18
-    // Hardcoded nudge (px, + is down) so the icon sits on the bar's centre line
-    readonly property real iconOffset: 0
+  required property BarBase bar
+  // From the theme's groupButtonPadding (themes/mine.qml)
+  readonly property int cell: root.bar.theme.groupCell ?? 18
+  // Hardcoded nudge (px, + is down) so the icon sits on the bar's centre line
+  readonly property real iconOffset: 0
 
-    implicitWidth: inner.implicitWidth > 0 ? Math.max(cell, inner.implicitWidth) : 0
-    implicitHeight: inner.implicitHeight
+  implicitWidth: inner.implicitWidth > 0 ? Math.max(cell, inner.implicitWidth) : 0
+  implicitHeight: inner.implicitHeight
 
-    Builtin.Network {
-        id: inner
+  Builtin.Network {
+    id: inner
 
-        bar: root.bar
-        x: Math.round((root.width - width) / 2)
-        y: root.iconOffset
-        height: root.height
+    bar: root.bar
+    x: Math.round((root.width - width) / 2)
+    y: root.iconOffset
+    height: root.height
 
-        settings {
-            // v2 wifi widget: icon only, name on toggle
-            label: ""
-            alternateLabel: "{name}"
-            // YASB's own Fluent Wi-Fi, ethernet and no-internet icons
-            iconSize: 14
-            textColor: "#555555"
-        }
+    settings {
+      // v2 wifi widget: icon only, name on toggle
+      label: ""
+      alternateLabel: "{name}"
+      // YASB's own Fluent Wi-Fi, ethernet and no-internet icons
+      iconSize: 14
+      textColor: "#555555"
     }
+  }
 }
