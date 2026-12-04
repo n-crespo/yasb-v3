@@ -2,20 +2,15 @@ import QtQuick
 import Yasb.Bar
 import Yasb.Widgets as Builtin
 
-// Sized as one cell of the status group (layouts/flat.qml), with the built-in widget centred in it
+// YASB's Bluetooth, centred in one button of the status group (no setting sizes it): theme.groupCell wide plus
+// extraPadding on each side, and wider while a device's alias shows
 Item {
   id: root
 
   required property BarBase bar
-  // Extra padding on each side for this button only, on top of the theme's groupButtonPadding
   readonly property int extraPadding: 1
-  // From the theme's groupButtonPadding (themes/mine.qml), plus extraPadding on both sides
-  readonly property int cell: (root.bar.theme.groupCell ?? 18) + 2 * extraPadding
-  // Hardcoded nudge (px, + is down) so the icon sits on the bar's centre line
-  readonly property real iconOffset: 0
 
-  // Wider than a cell while a device's name or alias shows
-  implicitWidth: inner.implicitWidth > 0 ? Math.max(cell, inner.implicitWidth) : 0
+  implicitWidth: inner.implicitWidth > 0 ? Math.max(bar.theme.groupCell + 2 * extraPadding, inner.implicitWidth) : 0
   implicitHeight: inner.implicitHeight
 
   Builtin.Bluetooth {
@@ -23,15 +18,12 @@ Item {
 
     bar: root.bar
     x: Math.round((root.width - width) / 2)
-    y: root.iconOffset
     height: root.height
 
     settings {
       label: "{device_name}"
-      alternateLabel: "{device_name}"
       noDeviceLabel: ""
       deviceSeparator: ""
-      tooltip: true
       // Fluent device glyphs (the ones YASB's Bluetooth popup uses): headphones, phone, speaker, mouse
       deviceAliases: ({
         "Nothing Ear (a)": "",
@@ -52,9 +44,8 @@ Item {
       font.family: "Segoe Fluent Icons"
       font.pixelSize: 14
       popupAlignment: "right"
-      textColor: "#4CC2FF"
-      onColor: "#4CC2FF"
-      connectedColor: "#4CC2FF"
+      // The icon follows textColor while on, and is the accent while connected
+      textColor: theme.colors.accent
     }
   }
 }

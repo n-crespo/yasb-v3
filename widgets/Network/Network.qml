@@ -2,17 +2,13 @@ import QtQuick
 import Yasb.Bar
 import Yasb.Widgets as Builtin
 
-// Sized as one cell of the status group (layouts/flat.qml), with the built-in widget centred in it
+// YASB's Network, centred in one theme.groupCell-wide button of the status group (no setting sizes it)
 Item {
   id: root
 
   required property BarBase bar
-  // From the theme's groupButtonPadding (themes/mine.qml)
-  readonly property int cell: root.bar.theme.groupCell ?? 18
-  // Hardcoded nudge (px, + is down) so the icon sits on the bar's centre line
-  readonly property real iconOffset: 0
 
-  implicitWidth: inner.implicitWidth > 0 ? Math.max(cell, inner.implicitWidth) : 0
+  implicitWidth: inner.implicitWidth > 0 ? Math.max(bar.theme.groupCell, inner.implicitWidth) : 0
   implicitHeight: inner.implicitHeight
 
   Builtin.Network {
@@ -20,16 +16,11 @@ Item {
 
     bar: root.bar
     x: Math.round((root.width - width) / 2)
-    y: root.iconOffset
     height: root.height
 
     settings {
-      // v2 wifi widget: icon only, name on toggle
-      label: ""
-      alternateLabel: "{name}"
-      // YASB's own Fluent Wi-Fi, ethernet and no-internet icons
       iconSize: 14
-      textColor: "#555555"
+      textColor: theme.mutedText
     }
   }
 }

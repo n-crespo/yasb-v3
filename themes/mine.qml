@@ -1,13 +1,14 @@
 import QtQuick
 import Yasb.Themes
 
-// Port of styles.css: black bar, Aptos 12px semibold, tight letter spacing, dark popups.
+// Black bar, Aptos semibold with tight letter spacing, dark see-through popups.
 Theme {
-  // Buttons in the status group (Bluetooth, Network, Memory, each tray icon and the chevron): the padding on
-  // each side of the 14px icon. Every button is 14 + 2 * this wide; layouts/flat.qml and widgets/{Bluetooth,
-  // Network,Memory,Systray} all read it from here.
-  property int groupButtonPadding: 4
-  readonly property int groupCell: 14 + 2 * groupButtonPadding
+  // Dim text and icons on the bar, and the dimmer unlit part of the volume and memory icons
+  property color mutedText: "#555555"
+  property color mutedTrack: "#262626"
+  // The width of each button in the status group. It matches YASB's tray buttons (a 14px icon with 4px on each
+  // side, which the Systray has no setting for); layouts/flat.qml and widgets/{Bluetooth,Network,Memory} use it.
+  readonly property int groupCell: 22
 
   colors {
     text: "#FFFFFF"
@@ -27,17 +28,13 @@ Theme {
     background: "#000000"
     border: "#000000"
     font.family: "Aptos"
-    font.pixelSize: 13
     font.weight: Font.DemiBold
     font.letterSpacing: -0.6
-    iconFont.family: "Segoe Fluent Icons"
-    iconFont.pixelSize: 16
   }
 
   popup {
     background: Qt.rgba(32 / 255, 32 / 255, 32 / 255, 0.6)
     border: Qt.alpha("#FFFFFF", 0.08)
-    radius: 8
     gap: 6
     font.family: "Aptos"
   }
@@ -45,7 +42,6 @@ Theme {
   menu {
     background: Qt.rgba(32 / 255, 32 / 255, 32 / 255, 0.95)
     border: Qt.alpha("#FFFFFF", 0.08)
-    radius: 8
     font.family: "Aptos"
     font.pixelSize: 12
     font.weight: Font.DemiBold
